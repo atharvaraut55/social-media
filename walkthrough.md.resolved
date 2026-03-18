@@ -1,0 +1,91 @@
+# ProductivityHub — Build Complete ⚡
+
+A funny, fast, dark-theme productivity social media app built in **Angular 17** using Signals, standalone components, and lazy-loaded routes.
+
+---
+
+## What Was Built
+
+### 🗂️ Architecture
+- **Pure CSS dark theme** — no external UI libraries, custom CSS variables with glassmorphism cards
+- **Angular 17 Signals** for reactive state across all services
+- **Lazy-loaded routes** for fast initial load: `/`, `/tasks`, `/dev-issues`, `/profile`
+- **4 services** with in-memory mock data: [AuthService](file:///f:/Atharva%20Raut/project/Angular/social-media/src/app/services/auth.service.ts#19-61), [PostService](file:///f:/Atharva%20Raut/project/Angular/social-media/src/app/services/post.service.ts#87-143), [TaskService](file:///f:/Atharva%20Raut/project/Angular/social-media/src/app/services/task.service.ts#102-187), [IssueService](file:///f:/Atharva%20Raut/project/Angular/social-media/src/app/services/issue.service.ts#115-245)
+- **4 models**: [User](file:///f:/Atharva%20Raut/project/Angular/social-media/src/app/models/user.model.ts#1-15), [Post](file:///f:/Atharva%20Raut/project/Angular/social-media/src/app/models/post.model.ts#10-25), [Task](file:///f:/Atharva%20Raut/project/Angular/social-media/src/app/models/task.model.ts#10-22), [Issue](file:///f:/Atharva%20Raut/project/Angular/social-media/src/app/models/issue.model.ts#24-42)/[IssueComment](file:///f:/Atharva%20Raut/project/Angular/social-media/src/app/models/issue.model.ts#10-23)
+
+---
+
+## Pages
+
+### 📱 Feed Page (`/`)
+![Feed Page](feed_page_1773141112672.png)
+- Create posts with 5 category types: 💪 Win, 😭 Struggle, 🤣 Humor, 💡 Tip, 🤔 Question
+- Filter feed by category
+- React with 🔥💡🤣👾 emoji reactions (toggle on/off, tracks counts)
+- Delete your own posts
+- Pre-populated with 5 funny mock posts
+
+---
+
+### ✅ Tasks Page — Simple Mode (`/tasks`)
+![Tasks Simple Mode](tasks_simple_mode_1773141121120.png)
+- Dual-mode: **Simple** (todo list grouped by category) and **Kanban** (4-column board)
+- Progress bar with funny messages ("25%! Better than yesterday probably! 🌱")
+- Add tasks with priority (🔴🟡🟢) and category (Work, Personal, Health, Learning)
+- Funny encouragement popups when you complete tasks
+
+---
+
+### 🗂️ Tasks Page — Kanban Mode
+![Tasks Kanban Mode](tasks_kanban_mode_1773141131587.png)
+- Columns: 📋 Backlog → ⚡ In Progress → 🧪 Testing → ✅ Done!
+- Move tasks forward/backward between columns
+- Cards show category badge + priority dot
+
+---
+
+### 🐛 Dev Issues Board (`/dev-issues`)
+![Dev Issues Board](dev_issues_page_1773141142791.png)
+- Post issues with title, description, code snippet, language, and tags
+- Filter by status (Open / In Progress / Solved), sort by Newest, Top, Active
+- Expand to see full issue description + code block
+- Post comments/answers with optional code snippets
+- Upvote issues and comments
+- Mark an answer as the accepted solution
+- Author can mark issue as solved
+
+---
+
+### 👤 Profile Page (`/profile`)
+![Profile Page](profile_page_1773141152243.png)
+- Editable: display name, username, bio, role, emoji, avatar color
+- 4 stat cards: Posts, Tasks Crushed, Devs Saved, Day Streak
+- **6-level streak system**: 🥔 Couch Potato → 🌱 Just Woke Up → 🔥 Getting Spicy → ⚡ Productivity Beast → 🚀 Rocket Mode → 🌌 Galaxy Brain
+- Progress bar toward next level
+
+---
+
+### 🧭 Navigation (All Pages)
+- **Navbar** — animated brand with streak badge and user avatar
+- **Sidebar** — nav links, streak tracker, stats, rotating "Tip of the Day"
+
+---
+
+## Funny Touches 😄
+- All mock data is intentionally hilarious (e.g., "URGENT: Production is down. Boss is calling. I am living in fear.")
+- Task completion messages: *"Task DESTROYED. You monster. 💀"*, *"POGGERS! 🎉"*
+- Progress messages: *"100%?! ARE YOU EVEN HUMAN?! 🤯"*
+- Dev tips in sidebar: *"'It works on my machine' is not a deployment strategy."*
+- Role labels: *"Normal Human"*, *"Developer + Human"*
+
+---
+
+## ✅ Verification Results
+- **Build**: Compiled with no errors
+- **Feed**: Posts load, reactions toggle, new post creation works
+- **Tasks**: Simple mode task completion, kanban column transitions work
+- **Dev Board**: Issues expand, comments can be posted, solved marking works
+- **Profile**: Stats display, edit form saves, streak claim works
+- **Routing**: All lazy routes load correctly with view transitions
+
+![Live Recording](app_verification_1773141000285.webp)

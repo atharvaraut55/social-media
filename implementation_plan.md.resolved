@@ -1,0 +1,144 @@
+# ProductivityHub — Social Media App for Productivity
+
+A funny, fast, black-theme social media platform for **normal users** and **developers** to share productivity wins, manage tasks, and collaborate on dev issues.
+
+## User Review Required
+
+> [!IMPORTANT]
+> This plan will **completely rebuild** the existing Angular project's app component and add many new components/services. Existing [app.component.html](file:///f:/Atharva%20Raut/project/Angular/social-media/src/app/app.component.html) content will be replaced. The project structure is being expanded significantly.
+
+> [!NOTE]
+> No external UI library will be used — pure CSS with custom dark theme for full control and faster load times. We'll use Google Fonts (Inter) and custom icon font (Material Icons via CDN) only.
+
+---
+
+## Proposed Changes
+
+### Core Setup
+
+#### [MODIFY] [index.html](file:///f:/Atharva%20Raut/project/Angular/social-media/src/index.html)
+- Add Google Fonts (Inter), Material Icons CDN links
+
+#### [MODIFY] [styles.css](file:///f:/Atharva%20Raut/project/Angular/social-media/src/styles.css)
+- Full dark theme CSS variables, global resets, utility classes, glassmorphism helpers, animations
+
+#### [MODIFY] [app.routes.ts](file:///f:/Atharva%20Raut/project/Angular/social-media/src/app/app.routes.ts)
+- Routes: `/` (feed), `/tasks`, `/dev-issues`, `/profile`
+
+#### [MODIFY] [app.config.ts](file:///f:/Atharva%20Raut/project/Angular/social-media/src/app/app.config.ts)
+- Add provideAnimations(), provideHttpClient()
+
+#### [MODIFY] [app.component.ts](file:///f:/Atharva%20Raut/project/Angular/social-media/src/app/app.component.ts) / [app.component.html](file:///f:/Atharva%20Raut/project/Angular/social-media/src/app/app.component.html)
+- Root layout: sidebar + router-outlet, navbar
+
+---
+
+### Models & Services
+
+#### [NEW] `src/app/models/` directory
+- `user.model.ts` — User interface
+- `post.model.ts` — Post/feed item interface
+- `task.model.ts` — Task interface (with status, priority, category)
+- `issue.model.ts` — Developer issue interface (with tags, comments)
+
+#### [NEW] `src/app/services/`
+- `data.service.ts` — Central mock in-memory data store (localStorage backed)
+- `auth.service.ts` — Mock auth (no backend, signal-based state)
+- `task.service.ts` — CRUD for tasks
+- `post.service.ts` — CRUD for posts + reactions
+- `issue.service.ts` — CRUD for dev issues + comments
+
+---
+
+### Shared Components
+
+#### [NEW] `src/app/components/navbar/`
+- Top navigation bar with logo, search hint, user avatar, funny tagline
+
+#### [NEW] `src/app/components/sidebar/`
+- Left sidebar: navigation links (Feed, Tasks, Dev Board, Profile), productivity streak, funny tip of the day
+
+#### [NEW] `src/app/components/post-card/`
+- Reusable post card with reactions (🔥💡😂👾), author, timestamp
+
+#### [NEW] `src/app/components/task-card/`
+- Task card with checkbox, priority badge, drag visual, delete
+
+#### [NEW] `src/app/components/issue-card/`
+- Dev issue card with tags, status badge (Open/Solved/In Progress), comment count
+
+---
+
+### Pages
+
+#### [NEW] `src/app/pages/feed/`
+**Feed page** — Main social timeline
+- Create post form (text + category: 💪 Productivity Win, 😭 Struggle, 🤣 Dev Humor, 💡 Tip)
+- List of posts with reactions
+- Trending tags sidebar
+
+#### [NEW] `src/app/pages/tasks/`
+**Tasks page** — Dual-mode task board
+- Toggle view: **Normal User** mode (simple todo with categories: Work, Personal, Health, Learning) vs **Dev** mode (Kanban: Backlog, In Progress, Testing, Done)
+- Add task form with priority (🔴 High, 🟡 Medium, 🟢 Low)
+- Productivity % gauge (funny messages based on completion %)
+
+#### [NEW] `src/app/pages/dev-issues/`
+**Dev Issues Board** — Stack Overflow meets GitHub Issues
+- Post a new issue (title, description, code snippet, tags: bug, feature, help, question)
+- Issue list with sort (Newest, Most Comments, Unsolved)
+- Issue detail view with comments
+- "Solved it!" button for issue author
+- Funny status messages (e.g., "Still crying in production 😭")
+
+#### [NEW] `src/app/pages/profile/`
+**Profile page**
+- Avatar, username, bio, role badge (Normal User / Developer / Both)
+- Stats: posts, tasks completed, issues solved
+- Productivity streak with funny level names (Couch Potato → Galaxy Brain)
+- Edit mode for username/bio/role
+
+---
+
+### Funny Elements
+- Random "encouragement" quotes on task completion (e.g., "You actually did it?! 🤯")
+- Dev issue humor tags ("crying over semicolons", "it works on my machine")
+- Productivity level names in profile
+- Feed reaction counts with funny thresholds
+
+---
+
+## Verification Plan
+
+### Manual Verification (Browser)
+
+After running `ng serve` in `f:\Atharva Raut\project\Angular\social-media`:
+
+1. **Feed Page** (`http://localhost:4200/`)
+   - Verify posts load and display
+   - Create a new post, verify it appears at top
+   - Click reaction buttons, verify counts update
+
+2. **Tasks Page** (`http://localhost:4200/tasks`)
+   - Add a task in Normal mode
+   - Toggle to Dev/Kanban mode
+   - Mark a task complete, verify streak updates
+
+3. **Dev Issues Page** (`http://localhost:4200/dev-issues`)
+   - Create a new issue with tags
+   - Add a comment to an issue
+   - Mark an issue as Solved
+
+4. **Profile Page** (`http://localhost:4200/profile`)
+   - Verify stats are displayed
+   - Edit username and save
+
+5. **Navigation** — Verify sidebar navigation works between all pages
+
+### Automated Tests
+- No new unit tests are added (existing spec files unchanged)
+- Run `ng build` after implementation to verify no compilation errors:
+  ```bash
+  cd "f:\Atharva Raut\project\Angular\social-media"
+  ng build
+  ```
